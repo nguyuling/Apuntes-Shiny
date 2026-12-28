@@ -2,7 +2,6 @@ library(shiny)
 library(reactable)
 library(ggplot2)
 
-# accept x1 and x2 values to plot
 freqpoly <- function(x1, x2, binwidth = 0.1, xlim = c(-3, 3)) {
     df <- data.frame(
         x = c(x1, x2),
@@ -26,8 +25,15 @@ ui <- fluidPage(
 )
 
 server <- function(input, output, session) {
-    x1 <- reactive(rpois(input$n, input$lambda1))
-    x2 <- reactive(rpois(input$n, input$lambda2))
+    timer <- reactiveTimer(500) # resimulate every 500 ms or twice per second
+    x1 <- reactive({
+        timer()
+        rpois(input$n, input$lambda1)
+    })
+    x2 <- reactive({
+        timer()
+        rpois(input$n, input$lambda2)
+    })
     output$hist <- renderPlot({
         freqpoly(x1(), x2(), binwidth = 1, xlim = c(0, 40))
     }, res = 96)
