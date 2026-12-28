@@ -28,7 +28,7 @@ ui <- fluidPage(
     textInput("name", "What's your name?"),
     textOutput("greeting"),
     
-    fluidRow( # norm dist settins
+    fluidRow( # norm dist settings
         column(4, "Distribution 1", # set norm dist 1
                numericInput("n1", label = "n", value = 1000, min = 1),
                numericInput("mean1", label = "µ", value = 0, step = 0.1),
