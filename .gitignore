@@ -1,2 +1,4 @@
 *.tsv
 *.tsv.gz
+/neiss
+.DS_Store
