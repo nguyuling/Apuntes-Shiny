@@ -1,4 +1,4 @@
-# Shiny
+# Shiny Application for R
 
 ### Input
 - Each input has: `xInput("fname", label = "First name: ", value = "John")`
@@ -31,6 +31,7 @@
 
 ### Output
 - Refer mapping table below for the output types in ui and their respective backend in server:
+
 | ui | server |
 | --- | --- |
 | `textOutput()` | `renderText()` |
