@@ -96,3 +96,24 @@
     - make reprex as short and simple as possible
     
 ### Layout, Themes, HTML
+- Single-poge layout:
+```r
+    library(shiny)
+    
+    ui <- fluidPage(
+        titlePanel(""),
+        
+        sidebarLayout(
+            sidebarPanel(
+            ),
+            
+            mainPanel(
+                fluidRow(
+                    column(6, textInput()),
+                    column(6, numericInput())
+                ),
+                fluidRow( ... )
+            )
+        )
+    )
+```
