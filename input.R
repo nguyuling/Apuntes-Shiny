@@ -10,20 +10,23 @@ animals <- c("dog", "cat", "mouse", "bird", "other", "I hate animals")
 
 ui <- fluidPage( # frontend
     textInput("name", "What's your name?"),
-    passwordInput("password", "What's your password?"),
     textAreaInput("story", "Tel me about yourself", rows = 3),
+    passwordInput("password", "What's your password?"),
     numericInput("num", "Number one", value = 0, min = 0, max = 100),
-    sliderInput("num2", "Number two", value = 50, min = 0, max = 100, animate = TRUE), # use slider only for small range
     dateInput("dob", "When were you born?", value = "2003-01-01", max = Sys.Date()),
     dateRangeInput("holiday", "When do you want to go on vacation next?", start = Sys.Date()),
+    
     selectInput("state", "What's your favourite state?", state.name, multiple = TRUE),
+    sliderInput("num2", "Number two", value = 50, min = 0, max = 100, animate = TRUE), # use slider only for small range
     radioButtons("animal", "What's your favourite animal?", animals),
     radioButtons("rb", "Choose one:",
                  choiceNames = list(icon("angry"), icon("smile"), icon("sad-tear")),
                  choiceValues = list("angry", "happy", "sad")),
-    checkboxGroupInput("animal", "What animals do you like?", animals),
     checkboxInput("cleanup", "Clean up?", value = TRUE),
+    checkboxGroupInput("animal", "What animals do you like?", animals),
+    
     fileInput("upload", NULL),
+    
     fluidRow(
         actionButton("primary", "Primary", icon = icon("plus-sign", lib = "glyphicon"), class = "btn-primary"),
         actionButton("success", "Success", icon = icon("ok-sign", lib = "glyphicon"), class = "btn-success"),
