@@ -1,14 +1,15 @@
 # Shiny
 
 ### Input
-- Each input has:
+- Each input has: `xInput("fname", label = "First name: ", value = "John")`
     - inputID - identifier to connect frontend and backend
     - label - human-readable label
     - value - default value
 
-`r xInput("fname", label = "First name: ", value = "John")`
 - The input types are as follows:
 ```r
+    library(shiny)
+    
     ui <- fluidPage(
         textInput(),
         textAreaInput(),        # expandable text area
@@ -25,6 +26,58 @@
         
         fileInput()             # select file from local
         actionButton()          # with multiple sizes and classes
+    )
+```
+
+### Output
+- Refer mapping table below for the output types in ui and their respective backend in server:
+| ui | server |
+| --- | --- |
+| `textOutput()` | `renderText()` |
+| `verbatimTextOutput()` | `renderPrint()` |
+| `tableOutput()` | `renderTable()` |
+| `dataTableOutput()` | `renderDT()` |
+| `plotOutput()` | `renderPlot()` | 
+
+- Example usage for each output type:
+```r
+    library(shiny)
+    library(DT)
+    library(ggplot2)
+    
+    ui <- fluidPage(
+        textOutput("text"),
+        verbatimTextOutput("code"),
+        tableOutput("static"),
+        dataTableOutput("dynamic"),
+        plotOutput("plot", width = "400px")
+    )
+    
+    server <- function(input, output, session) {
+        output$text <- renderText("")
+        output$code <- renderPrint(summary())   # console-liked text display
+        output$static <- renderTable(df)
+        output$dynamic <- renderDT(df, options = list(pageLength = 5))  # interactive table with filter, page, sort
+        output$plot <- renderPlot(plot(), res = 96)
+    }
+```
+
+### Reactibility
+- Types of reactability are as described below:
+```r
+    library(shiny)
+    library(reactable)
+    
+    reactive(paste0("Hi ", input$name)) # immediate reaction after user input
+    
+    reactive({                          # automatic simulation
+        reactiveTimer(500)              # every 500 ms / twice every sec
+        ...
+    })
+    
+    eventReactive(                      # event-triggered simulation
+        input$isClicked,                # simulate only when clicked
+        { ... }
     )
 ```
 
