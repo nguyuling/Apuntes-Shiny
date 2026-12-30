@@ -96,17 +96,12 @@
     - make reprex as short and simple as possible
     
 ### Layout, Themes, HTML
-- Single-poge layout:
-```r
-    library(shiny)
-    
+- Single-poge layout
+    ```r
     ui <- fluidPage(
         titlePanel(""),
-        
         sidebarLayout(
-            sidebarPanel(
-            ),
-            
+            sidebarPanel(),
             mainPanel(
                 fluidRow(
                     column(6, textInput()),
@@ -116,4 +111,46 @@
             )
         )
     )
-```
+    ```
+
+- Multi-page layout
+
+    - Using tabset panel: `fluidPage` > `tabsetPanel` > `tabPanel`
+        ```r
+        ui <- fluidPage(
+            tabsetPanel(
+                tabPanel("Tab 1",
+                    fluidRow( ... )
+                ),
+                tabPanel("Tab 2"),
+                tabPanel("Tab 3")
+            )
+        )
+        ```
+
+    - Using navigation list panel: `fluidPage` > `navlistPanel` > `tabPanel`
+        ```r
+        ui <- fluidPage(
+            navlistPanel(
+                id = "tabset",
+                "Heading 1",
+                tabPanel("panel 1", "Panel one contents"),
+                "Heading 2",
+                tabPanel("panel 2", "Panel two contents"),
+                tabPanel("panel 3", "Panel three contents")
+            )
+        )
+        ```
+    
+    - Using navigation bar layout: `navbarPage` > `tabPanel`
+        ```r
+        ui <- navbarPage(
+            "page title",
+            tabPanel("panel 1", "panel_1"),
+            tabPanel("panel 2", "poanel_2"),
+            navbarMenu("panel 3",
+                tabPanel("panel 3.1", "panel_3.1"),
+                tabPanel("panel 3.2", "panel_3.2")
+            )
+        )
+        ```
